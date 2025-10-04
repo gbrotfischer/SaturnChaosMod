@@ -1,0 +1,6 @@
+{
+  "host": "localhost",
+  "port": 8081,
+  "endpoint": "/trigger",
+  "name_default": "SATURN"
+}

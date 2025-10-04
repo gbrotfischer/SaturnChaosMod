@@ -1,0 +1,41 @@
+{% set title = title or "SATURN Chaos Panel" %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-center">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='img/saturn.svg') }}" alt="SATURN" class="logo" />
+        <span class="brand-name">SATURN</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">ChaosMod Panel</span>
+        <div class="status">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">offline</span>
+        </div>
+      </div>
+      <div class="inline-form">
+        <label>Host</label><input id="host" value="{{ cfg.host }}"/>
+        <label>Porta</label><input id="port" value="{{ cfg.port }}"/>
+        <button id="probeBtn" class="btn">Verificar</button>
+        <button id="scanBtn" class="btn">Scan</button>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="saveCfg" class="btn ghost">Configurações</button>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

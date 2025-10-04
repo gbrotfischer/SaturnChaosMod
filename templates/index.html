@@ -1,0 +1,26 @@
+{% extends "_layout.html" %}
+{% block content %}
+<section class="card">
+  <h2>Disparar efeito</h2>
+  <form id="triggerForm">
+    <div class="row">
+      <label for="effectInput">Efeito</label>
+      <input id="effectInput" name="effect" list="effectsList" placeholder="ex: spawn_angry_chimp" required />
+      <datalist id="effectsList"></datalist>
+    </div>
+    <div class="row">
+      <label for="nameInput">Nome</label>
+      <input id="nameInput" name="name" placeholder="ex: Giovanne" value="{{ cfg.name_default }}" />
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit">Disparar</button>
+    </div>
+  </form>
+  <pre class="log" id="log"></pre>
+</section>
+
+<section class="card">
+  <h2>Atalhos rápidos</h2>
+  <div id="quickGrid" class="grid"></div>
+</section>
+{% endblock %}

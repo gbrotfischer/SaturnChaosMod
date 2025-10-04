@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChaosMod Panel</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="dot" id="status-dot"></div>
+      <span>ChaosMod Panel</span>
+    </div>
+    <div class="actions">
+      <input id="host" value="127.0.0.1" />
+      <input id="port" value="8081" />
+      <button id="probeBtn" class="btn">Verificar conexão</button>
+      <button id="scanBtn" class="btn">Scan 8079–8091</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Disparar efeito</h2>
+      <form id="triggerForm">
+        <div class="row">
+          <label for="effectInput">Efeito</label>
+          <input id="effectInput" name="effect" list="effectsList" placeholder="ex: spawn_angry_chimp" required />
+          <datalist id="effectsList"></datalist>
+        </div>
+        <div class="row">
+          <label for="nameInput">Nome</label>
+          <input id="nameInput" name="name" placeholder="ex: Giovanne" value="PanelUser" />
+        </div>
+        <div class="row">
+          <button class="btn primary" type="submit">Disparar</button>
+        </div>
+      </form>
+      <pre class="log" id="log"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Atalhos rápidos</h2>
+      <div id="quickGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Dica: deixe o GTA V + ChaosMod rodando. Host/Port podem ser ajustados no topo.</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
